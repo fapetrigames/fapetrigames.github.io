@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FapetriGames — Jogos indie brasileiros | Bling Wings</title>
+<meta name="description" content="FapetriGames é um estúdio indie e familiar do Brasil. Conheça o Bling Wings: voe, colecione 39 skins e dispute o ranking. Grátis na Google Play.">
+<meta property="og:title" content="FapetriGames — Bling Wings">
+<meta property="og:description" content="Voe, colecione 39 skins e dispute o ranking. Grátis na Google Play.">
+<meta property="og:image" content="https://fapetrigames.github.io/img/hero.jpg">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fundo:#0d1030; --fundo2:#151a4a; --cartao:#1b215c; --ouro:#ffc93c; --ouro2:#ff9d00;
+    --teal:#2fd4c4; --texto:#eef1ff; --suave:#b9c0ec; --verde:#22b45a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fundo);color:var(--texto);font-family:'Baloo 2',system-ui,sans-serif;font-size:18px;line-height:1.55}
+  img{max-width:100%;display:block}
+  a{color:var(--ouro)}
+  .container{width:min(1120px,92%);margin:0 auto}
+  h1,h2,h3{font-family:'Lilita One',sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.15;margin:0 0 .5em}
+  h2{font-size:clamp(30px,4vw,46px);color:var(--ouro);text-shadow:0 3px 0 #6a3a00}
+  .sub{color:var(--suave);max-width:680px;margin:0 auto 2em}
+
+  /* Topo */
+  header{position:sticky;top:0;z-index:20;background:rgba(13,16,48,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+  .marca{font-family:'Lilita One',sans-serif;font-size:28px;text-decoration:none;color:var(--ouro);text-shadow:0 2px 0 #6a3a00}
+  .marca span{color:var(--teal);text-shadow:0 2px 0 #08514b}
+  .nav nav{display:flex;gap:22px;flex-wrap:wrap}
+  .nav nav a{color:var(--texto);text-decoration:none;font-weight:700}
+  .nav nav a:hover{color:var(--ouro)}
+
+  /* Botões */
+  .botao{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:19px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .botao:hover{transform:translateY(-2px)}
+  .botao-play{background:linear-gradient(180deg,#36d46e,var(--verde));color:#fff;box-shadow:0 6px 0 #10632f,0 10px 24px rgba(0,0,0,.35)}
+  .botao-claro{background:rgba(255,255,255,.1);color:var(--texto);border:2px solid rgba(255,255,255,.25)}
+  .botao svg{width:22px;height:22px}
+
+  /* Hero */
+  .hero{position:relative;min-height:90vh;display:flex;align-items:flex-end;text-align:center;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:url(img/hero.jpg) center/cover no-repeat;filter:saturate(1.1)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,48,0) 0%,rgba(13,16,48,0) 45%,rgba(13,16,48,.75) 75%,var(--fundo) 100%)}
+  .hero .container{position:relative;z-index:2;padding:40px 0 50px}
+  .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .hero p.chamada{font-size:clamp(20px,2.4vw,27px);font-weight:800;margin:0 0 28px;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+  .hero .acoes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .hero-mob{display:none}
+  .selo{display:inline-block;margin-bottom:18px;padding:6px 16px;border-radius:999px;background:rgba(0,0,0,.45);color:var(--ouro);font-weight:800;font-size:15px;letter-spacing:1px}
+
+  section{padding:80px 0;text-align:center}
+  .alt{background:linear-gradient(180deg,var(--fundo) 0%,var(--fundo2) 50%,var(--fundo) 100%)}
+
+  /* Recursos */
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .cartao{background:var(--cartao);border-radius:22px;overflow:hidden;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.07);transition:transform .2s}
+  .cartao:hover{transform:translateY(-4px)}
+  .cartao img{aspect-ratio:16/9;object-fit:cover;width:100%}
+  .cartao div{padding:18px 20px 22px}
+  .cartao h3{font-size:24px;color:var(--teal);margin-bottom:.3em}
+  .cartao p{margin:0;color:var(--suave)}
+
+  /* Galeria */
+  .galeria{display:flex;align-items:flex-start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
+  .galeria img{flex:0 0 auto;width:min(560px,82vw);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;scroll-snap-align:center;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+
+  /* Destaques */
+  .duas{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;text-align:left}
+  .duas img{border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .lista{list-style:none;padding:0;margin:0 0 26px}
+  .lista li{padding:8px 0 8px 36px;position:relative;color:var(--texto)}
+  .lista li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c8,var(--ouro) 45%,var(--ouro2));box-shadow:0 0 10px rgba(255,201,60,.6)}
+
+  /* Natal */
+  .natal{background:radial-gradient(ellipse at 70% 40%,#3a1a6a 0%,#1a1046 55%,var(--fundo) 100%);position:relative;overflow:hidden}
+  .natal .duas{grid-template-columns:1fr 1fr}
+  .natal img.passaro{max-width:420px;margin:0 auto;box-shadow:none;animation:voar 3s ease-in-out infinite}
+  @keyframes voar{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+  .tag-natal{display:inline-block;background:#c8102e;color:#fff;padding:4px 14px;border-radius:999px;font-weight:800;font-size:15px;margin-bottom:12px}
+
+  /* Estúdio */
+  .estudio p{max-width:760px;margin:0 auto 1em;color:var(--suave)}
+  .estudio strong{color:var(--texto)}
+
+  /* Redes */
+  .redes{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .rede{display:flex;align-items:center;gap:12px;background:var(--cartao);padding:14px 22px;border-radius:16px;text-decoration:none;color:var(--texto);font-weight:800;border:1px solid rgba(255,255,255,.1);min-width:220px}
+  .rede:hover{border-color:var(--ouro)}
+  .rede small{display:block;color:var(--suave);font-weight:600}
+  .rede .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:'Lilita One';font-size:20px;color:#fff}
+
+  footer{padding:36px 0 50px;text-align:center;color:var(--suave);font-size:16px;border-top:1px solid rgba(255,255,255,.08)}
+  footer a{color:var(--suave)}
+  footer .links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+
+  @media (max-width:820px){
+    .hero{display:block;min-height:0;padding:0}
+    .hero::before,.hero::after{display:none}
+    .hero-mob{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+    .hero .container{padding:10px 0 40px}
+    .duas,.natal .duas{grid-template-columns:1fr;text-align:center}
+    .lista{display:inline-block;text-align:left}
+    .nav nav{gap:14px;font-size:16px}
+    section{padding:60px 0}
+  }
+  @media (prefers-reduced-motion:reduce){.natal img.passaro{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="marca" href="#">Fapetri<span>Games</span></a>
+    <nav>
+      <a href="#bling-wings">Bling Wings</a>
+      <a href="#natal">Evento de Natal</a>
+      <a href="#estudio">O estúdio</a>
+      <a href="#redes">Redes</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-mob" src="img/hero.jpg" alt="Bling Wings: aves e dragões do jogo">
+  <div class="container">
+    <span class="selo">NOVO JOGO • GRÁTIS PARA ANDROID</span>
+    <h1>Bling Wings</h1>
+    <p class="chamada">Voe, colecione 39 skins e dispute o ranking com o mundo todo!</p>
+    <div class="acoes">
+      <a class="botao botao-play" href="https://play.google.com/store/apps/details?id=com.fapetrigames.blingwings" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg>
+        Baixar grátis na Google Play
+      </a>
+      <a class="botao botao-claro" href="#bling-wings">Conhecer o jogo</a>
+    </div>
+  </div>
+</section>
+
+<section id="bling-wings">
+  <div class="container">
+    <h2>Toque, desvie e voe mais longe!</h2>
+    <p class="sub">Bling Wings é um jogo de voo simples de aprender e difícil de largar: cada toque bate as asas, cada partida leva a um mundo diferente.</p>
+    <div class="grade">
+      <article class="cartao">
+        <img src="img/tela_02.jpg" alt="Pássaro desviando de obstáculos" loading="lazy">
+        <div><h3>Fácil de jogar</h3><p>Toque na tela para voar e desvie dos obstáculos. Quanto mais longe, maior o recorde.</p></div>
+      </article>
+      <article class="cartao">
+        <img src="img/tela_03.jpg" alt="Floresta, caverna de cristal, noite e montanhas geladas" loading="lazy">
+        <div><h3>Mundos incríveis</h3><p>Floresta, caverna de cristal, noite estrelada e montanhas geladas em cada voo.</p></div>
+      </article>
+      <article class="cartao">
+        <img src="img/tela_04.jpg" alt="Poderes: escudo, ímã e multiplicador" loading="lazy">
+        <div><h3>Poderes especiais</h3><p>Escudo, ímã, multiplicador, corações e poções para chegar ainda mais longe.</p></div>
+      </article>
+      <article class="cartao">
+        <img src="img/tela_06.jpg" alt="Baús raro, épico e lendário" loading="lazy">
+        <div><h3>Baús e recompensas</h3><p>Abra baús, junte peças e desbloqueie aves raras, épicas e lendárias.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container duas">
+    <img src="img/tela_07.jpg" alt="Aves e dragões lendários do Bling Wings" loading="lazy">
+    <div>
+      <h2>39 aves para colecionar</h2>
+      <p class="sub" style="margin-left:0">Cada skin tem seu visual e seu poder. Do pombo DJ ao astronauta, de dragões a aves lendárias como Aether, Selene e Ignis.</p>
+      <ul class="lista">
+        <li>Skins comuns, raras, épicas e lendárias</li>
+        <li>Habilidades ativas e passivas exclusivas</li>
+        <li>Ranking online de hoje, da semana e de sempre</li>
+        <li>Progresso salvo na nuvem com o Google Play Games</li>
+      </ul>
+      <a class="botao botao-play" href="https://play.google.com/store/apps/details?id=com.fapetrigames.blingwings" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg>
+        Jogar agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Veja o jogo</h2>
+    <p class="sub">Deslize para ver mais telas.</p>
+    <div class="galeria">
+      <img src="img/tela_01.jpg" alt="A aventura começa" loading="lazy">
+      <img src="img/tela_02.jpg" alt="Toque, desvie e voe mais longe" loading="lazy">
+      <img src="img/tela_03.jpg" alt="Explore mundos incríveis" loading="lazy">
+      <img src="img/tela_04.jpg" alt="Poderes que fazem a diferença" loading="lazy">
+      <img src="img/tela_05.jpg" alt="Use poderes especiais" loading="lazy">
+      <img src="img/tela_06.jpg" alt="Abra baús e conquiste recompensas" loading="lazy">
+      <img src="img/tela_07.jpg" alt="Descubra aves lendárias" loading="lazy">
+      <img src="img/tela_08.jpg" alt="Dragões e aves lendárias" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="natal" class="natal">
+  <div class="container duas">
+    <div>
+      <span class="tag-natal">EVENTO DE NATAL • 21/12 A 06/01</span>
+      <h2>Monte a árvore e ganhe o Natalico!</h2>
+      <p class="sub" style="margin-left:0">Pegue presentes durante os voos, encaixe cada peça na árvore de Natal e, ao completar, ganhe a skin exclusiva <strong>Natalico</strong>, o passarinho de gorro e cachecol que distribui presentes pelo céu.</p>
+      <ul class="lista">
+        <li>Novas peças liberadas todos os dias</li>
+        <li>30 peças: árvore, pisca-pisca, bolas, estrela e presentes</li>
+        <li>Skin exclusiva do evento, que não sai em baús</li>
+      </ul>
+    </div>
+    <img class="passaro" src="img/natalico.png" alt="Natalico, o passarinho de Natal" loading="lazy">
+  </div>
+</section>
+
+<section id="estudio" class="estudio">
+  <div class="container">
+    <h2>Sobre a FapetriGames</h2>
+    <p>A <strong>FapetriGames</strong> é um estúdio <strong>indie e familiar</strong> do Brasil. O Bling Wings nasceu em casa: programado nas horas vagas, testado pela família e melhorado a cada sugestão dos jogadores.</p>
+    <p>Cada atualização traz ideias da comunidade. Achou um bug ou tem uma ideia de skin ou cenário? Fale com a gente pelo e-mail ou pelas redes sociais.</p>
+    <p><a class="botao botao-claro" href="mailto:fapetrigames@gmail.com">fapetrigames@gmail.com</a></p>
+  </div>
+</section>
+
+<section id="redes" class="alt">
+  <div class="container">
+    <h2>Siga a FapetriGames</h2>
+    <p class="sub">Novidades, eventos, skins novas e bastidores do desenvolvimento.</p>
+    <div class="redes">
+      <a class="rede" href="https://www.instagram.com/fapetrigames" target="_blank" rel="noopener"><span class="ic" style="background:#c13584">IG</span><span>Instagram<small>@fapetrigames</small></span></a>
+      <a class="rede" href="https://www.tiktok.com/@fapetrigames" target="_blank" rel="noopener"><span class="ic" style="background:#111;border:2px solid #25f4ee">TT</span><span>TikTok<small>@fapetrigames</small></span></a>
+      <a class="rede" href="https://www.youtube.com/@fapetrigames" target="_blank" rel="noopener"><span class="ic" style="background:#e62117">YT</span><span>YouTube<small>@fapetrigames</small></span></a>
+      <a class="rede" href="https://www.facebook.com/search/top?q=Fapetrigames" target="_blank" rel="noopener"><span class="ic" style="background:#1877f2">FB</span><span>Facebook<small>Fapetrigames</small></span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="links">
+      <a href="https://play.google.com/store/apps/details?id=com.fapetrigames.blingwings" target="_blank" rel="noopener">Bling Wings na Google Play</a>
+      <a href="https://sites.google.com/view/bling-wings-privacidade" target="_blank" rel="noopener">Política de privacidade</a>
+      <a href="mailto:fapetrigames@gmail.com">Contato</a>
+    </div>
+    © 2026 FapetriGames — Fabiano Peixoto Trindade. Feito com carinho no Brasil.
+  </div>
+</footer>
+
+</body>
+</html>
